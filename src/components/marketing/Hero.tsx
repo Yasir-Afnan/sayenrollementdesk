@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import {
   ArrowRight,
   Sparkles,
@@ -9,14 +10,22 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 
+// Dynamically load the Three.js 3D canvas on client-side
+const AdmissionsCanvas3D = dynamic(() => import('./AdmissionsCanvas3D'), {
+  ssr: false,
+})
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-14 pb-20 md:pt-24 md:pb-32 bg-white dark:bg-[#070b14] transition-colors">
-      {/* Subtle grid pattern background */}
-      <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-70 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+      {/* Interactive 3D Node Matrix */}
+      <AdmissionsCanvas3D />
 
-      {/* Ambient gradient aura inspired by 21st.dev */}
-      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[900px] rounded-full bg-gradient-to-b from-brand-200/50 dark:from-brand-600/15 via-brand-100/30 dark:via-indigo-900/10 to-transparent blur-3xl -z-10" />
+      {/* Subtle grid pattern background */}
+      <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 dark:opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+      {/* Ambient gradient aura */}
+      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[900px] rounded-full bg-gradient-to-b from-brand-200/40 dark:from-brand-600/15 via-brand-100/20 dark:via-indigo-900/10 to-transparent blur-3xl -z-10" />
 
       <div className="mx-auto max-w-5xl px-6 text-center relative z-10">
         {/* Release Pill Badge */}
